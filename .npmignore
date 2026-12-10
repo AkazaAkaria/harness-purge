@@ -1,0 +1,12 @@
+lib/default-prompt-inject.md
+default-prompt-inject.md
+频道推广手册/
+
+# npm 10 在 files 白名单存在时忽略本文件；真正的排除靠 package.json files 里的 ! 条目。
+# 保留本文件是为了 git 直装路径的兜底。
+*.bak
+*.bak-*
+.backup/
+test-*.mjs
+tmp-*.mjs
+.scratch/

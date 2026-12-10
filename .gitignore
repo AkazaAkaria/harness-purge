@@ -1,0 +1,57 @@
+# 不上传
+node_modules/
+*.tgz
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+
+# 只给本机 Cursor 技能看，不进仓库
+docs/agents/
+
+# 本地草稿，不进仓库
+scripts/tmp-*.mjs
+scripts/test-*.mjs
+.scratch/
+dsh-redteam-mode-main/
+/1
+
+# 外部参考，不是本插件
+choirboy-prompt/
+/choirboy-prompt/
+_archive/
+频道推广手册/
+
+# 嵌入前的提示词原文
+lib/default-prompt-inject.md
+lib/default-prompt-inject.md.bak
+lib/default-prompt-inject.zh.md
+lib/default-prompt-inject.en.md
+default-prompt-inject.md
+
+# 本机官方安装包、解包目录、拆出的压缩包
+/deepseek-harness-*.exe
+/official-harness-unpacked/
+/official-harness-payload.7z
+*.asar
+*.asar.bak
+# 本机回滚快照：不提交、不发布（.npmignore 同规则）
+*.bak
+*.bak-*
+.backup/
+_backup-*/
+_backup-migrate-*/
+package.json.pre-*
+# 本地临时工作区（对照切片、替换结果、一次性脚本输出）
+tmp/
+
+# IDE 本地历史与本机工具配置：不进发布仓库
+.history/
+ligolo-ng.yaml
+docs/_diff-*.txt
+
+# 上游遗留文件（仅源仓库保留，发布仓库不入库）
+README.en.md
+README.zh-CN.md
+release-notes.md
+THIRD-PARTY-NOTICES.md

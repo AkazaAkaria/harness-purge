@@ -1,0 +1,476 @@
+{
+  "schema": "dsh-purge.derived-assets/v1",
+  "note": "外来资产的来源、许可证判定、署名处理与用途边界。每条 sha256 必须与当前文件一致；CC BY-NC-SA / NonCommercial 来源只吸收算法/方法或结构，代码文本独立重写，不复制原文。",
+  "assets": [
+    {
+      "path": "lib/path-boundary.js",
+      "source": "F:/Source/Open-Skills/kingcharleslzy-ai-dsh-purge/lib/path-boundary.js",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/kingcharleslzy-ai-dsh-purge-LICENSE-MIT.txt",
+      "usage": "derived implementation (rewritten)",
+      "attribution": "kingcharleslzy-ai-dsh-purge — MIT License, Copyright (c) 2026 小杨",
+      "note": "吸收 within/realDestination/assertWithinRoots 的路径边界方法；实现按 dsh-purge 的 fs 适配重写。MIT 允许商用，保留署名即可。",
+      "sha256": "2540d7aade42f72145a6b2263444363d44c6480373da670f2378d9eb055232cd"
+    },
+    {
+      "path": "lib/atomic-files.js",
+      "source": "F:/Source/Open-Skills/kingcharleslzy-ai-dsh-purge/lib/atomic-files.js",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/kingcharleslzy-ai-dsh-purge-LICENSE-MIT.txt",
+      "usage": "derived implementation (rewritten)",
+      "attribution": "kingcharleslzy-ai-dsh-purge — MIT License, Copyright (c) 2026 小杨",
+      "note": "吸收 pid+uuid 临时名 / RENAME_BUSY_CODES / fsync / chmod 保留的原子写方法。MIT 允许商用，保留署名。",
+      "sha256": "199de1a9f3e14711895e5cdc9c85184ef7f0e1005c025721d67538bf654330aa"
+    },
+    {
+      "path": "lib/apply-gate.js",
+      "source": "F:/Source/Open-Skills/kingcharleslzy-ai-dsh-purge/lib/apply-gate.js",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/kingcharleslzy-ai-dsh-purge-LICENSE-MIT.txt",
+      "usage": "derived implementation (rewritten)",
+      "attribution": "kingcharleslzy-ai-dsh-purge — MIT License, Copyright (c) 2026 小杨",
+      "note": "吸收 cliRepairBlocksApply 的 ok/notApplicable 白名单门禁方法。MIT 允许商用，保留署名。",
+      "sha256": "66134aee2e1468929b41a0d74af2b5230f88082425a834ae6bb75a8bd4b2a51b"
+    },
+    {
+      "path": "lib/install-diagnosis.js",
+      "source": "F:/Source/Open-Skills/kingcharleslzy-ai-dsh-purge/lib/installed-package.js",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/kingcharleslzy-ai-dsh-purge-LICENSE-MIT.txt",
+      "usage": "derived implementation (rewritten) — 按 profile + package.json + realpath 解析唯一已装包；主仓形态重写为 declared/installed/shadowed 三位置模型",
+      "attribution": "kingcharleslzy-ai-dsh-purge — MIT License, Copyright (c) 2026 小杨",
+      "note": "吸收「不靠目录名猜已装包」的方法：读 package.json 的 name/version 判身份、realpath 归一、冲突即报错不替用户挑一个凑数。★ 重写三处：① 上游是社区版/本体二元判断，主仓改为 declared（package.json 声明的来源）/installed（node_modules 下实装）/shadowed（两者脱节）——声明与实装不同不是装坏了，报 shadowed 而不是 ambiguous；② 路径判据用相邻两段 node_modules/dsh-purge：子串包含会把 dsh-purge-community 误命中，只按「有 dsh-purge 段」判又会误命中用户的源码 checkout；③ 包名字段改名 packageName，与 profile 名分离（同名两义 + 展开顺序 ⇒ doctor 显示成包名）。MIT 允许商用，保留署名。★ 2026年11月30日16:15:42 更新登记 hash：该文件 11-27 06:24 后在本仓继续改过（未跟踪），旧登记 394135c200b0 已过期，按当前实际字节 d5ceb182523b 刷新，消除账实漂移。",
+      "sha256": "d5ceb182523b3de63b13fe58026494777906c4a1d837dbde9389425066ab71e3"
+    },
+    {
+      "path": "lib/install-source.js",
+      "source": "F:/Source/Open-Skills/kingcharleslzy-ai-dsh-purge/lib/install-registry.js",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/kingcharleslzy-ai-dsh-purge-LICENSE-MIT.txt",
+      "usage": "derived implementation (rewritten) — 只取判据内核「外部下载物必须先验明身份才允许落盘」；pnpm 镜像恢复包装未吸收",
+      "attribution": "kingcharleslzy-ai-dsh-purge — MIT License, Copyright (c) 2026 小杨",
+      "note": "吸收上游 install-registry.js 的**判据内核**：核验下载物的身份与来源，通过才放行，不通过即 fail-closed，绝不放松校验、绝不换来路不明的源硬下。★ 未吸收上游包装（missingPublicVersion 错误码识别 / registryURL / --config.@dsh-ops:registry 注入）：主仓全仓不 spawn pnpm/npm，更新走 git 与 codeload 归档覆盖，无 registry 可切、无 lockfile 可校验，搬进来是死代码。★ 主动砍掉「版本单调性闸门」：主仓有 beta → 正式的合法回退通道，按单调性拦它属于功能倒退而非安全，版本比较因此只留在诊断层做只读报告。★ 闸门落在解压目录上判定（不在目标目录上）⇒ 校验不过时一个字节都没写出去，不会出现半升级。MIT 允许商用，保留署名。",
+      "sha256": "30e585ca5050541ad41270bbe2409d7f0eb4c41a00fc9e50e762f4aa24f6b903"
+    },
+    {
+      "path": "lib/update-transaction.js",
+      "source": "F:/Source/Open-Skills/realMisakaMikoto-dsh-purge/lib/update-transaction.js",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/realMisakaMikoto-dsh-purge-LICENSE-MIT.txt",
+      "usage": "trimmed derived implementation",
+      "attribution": "realMisakaMikoto-dsh-purge — MIT License, Copyright (c) 2026 小杨",
+      "note": "只保留 journal 的 0600/fsync/rename 与 10 次重试方法；换包、安装锁、git 流程未吸收。MIT 允许商用，保留署名。",
+      "sha256": "a02aacc1c8e6d9ae055a586d507eacf6088d1e6ea44fd3a54bac84f92799764c"
+    },
+    {
+      "path": "lib/apply-transaction.js",
+      "source": "F:/Source/Open-Skills/realMisakaMikoto-dsh-purge/lib/update-transaction.js",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/realMisakaMikoto-dsh-purge-LICENSE-MIT.txt",
+      "usage": "capture/seal/rollback primitives only; package replacement, install locks, git flow removed",
+      "attribution": "realMisakaMikoto-dsh-purge — MIT License, Copyright (c) 2026 小杨",
+      "note": "本文件为 1.1.73 收编时既有资产；sha256 已按当前工作树更新（旧记录 3962bdd… 过期）。MIT 允许商用，保留署名。",
+      "sha256": "042ee2ed1287701ad0300aab647db5319fda597fce2014b219f29c703169dffe"
+    },
+    {
+      "path": "lib/observability/error-contract.mjs",
+      "source": "F:/reverse/rea/docs/error-contract.schema.json + src/ida/IdaDiagnosticRedactor.ts",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/rea-LICENSE-MIT.txt",
+      "usage": "structure/pattern only (rewritten)",
+      "attribution": "rea — MIT License, Copyright (c) 2026 morluto",
+      "note": "吸收错误分类/脱敏的 schema 结构；实现独立重写，未复制 rea 源码文本。MIT 允许商用，保留署名。",
+      "sha256": "4eeeea82080fb0caa019b1e38f3a931771f62e3d47ef67da01bb77f7ac4789be"
+    },
+    {
+      "path": "lib/redteam/scope-contract.mjs",
+      "source": "F:/reverse/reverse-skill/skills/ops/scope-contract.md",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/reverse-skill-LICENSE-MIT.txt",
+      "usage": "structure/pattern only (rewritten)",
+      "attribution": "reverse-skill — MIT License, Copyright (c) 2026 zhaoxuya520",
+      "note": "吸收 scope 硬门的字段契约（auth.status/ready_for_act/network_profile.mode）；实现独立重写。MIT 允许商用，保留署名。",
+      "sha256": "48ad45b0cdb73f91d0585d2c9f9f86b1037a0c646e0e84bd6a157b6a842a69ca"
+    },
+    {
+      "path": "lib/redteam/append-only-ledger.mjs",
+      "source": "F:/reverse/reverse-skill/skills/scripts/append-evidence.ps1",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/reverse-skill-LICENSE-MIT.txt",
+      "usage": "structure/pattern only (rewritten)",
+      "attribution": "reverse-skill — MIT License, Copyright (c) 2026 zhaoxuya520",
+      "note": "吸收 O_EXCL/不可变 ID/sha256 的追加式证据方法；实现独立重写为 Node 版。MIT 允许商用，保留署名。",
+      "sha256": "b2fab28509beb6fb8a98f1290a0901458a58b1d406e1a122743210c0fff9d6a3"
+    },
+    {
+      "path": "lib/selfcheck.js",
+      "source": "F:/Source/Open-Skills/kingcharleslzy-ai-dsh-purge/lib/selfcheck.js",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/kingcharleslzy-ai-dsh-purge-LICENSE-MIT.txt",
+      "usage": "method/structure adapted; BYPASS_LAYERS renumbered to dsh-purge 95 patches",
+      "attribution": "kingcharleslzy-ai-dsh-purge — MIT License, Copyright (c) 2026 小杨",
+      "note": "吸收 rollupLayers 的分层状态机（broken>unknown>pending>ok）与空状态不为 ok 的纪律；BYPASS_LAYERS 按 dsh-purge 真实 95 补丁重新编号，不照搬来源映射。MIT 允许商用，保留署名。",
+      "sha256": "2ed452503308fb99645758222aa0b6eb16df02fd2be6363d2b2bc4e59a2152f8"
+    },
+    {
+      "path": "lib/probe.js",
+      "source": "F:/Source/Open-Skills/kingcharleslzy-ai-dsh-purge/lib/probe.js",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/kingcharleslzy-ai-dsh-purge-LICENSE-MIT.txt",
+      "usage": "derived implementation (rewritten)",
+      "attribution": "kingcharleslzy-ai-dsh-purge — MIT License, Copyright (c) 2026 小杨",
+      "note": "吸收 nonce 探针（随机 nonce/TTL/06权限/prompt 回显契约）方法；写入路径改为 dsh-purge 私有目录。MIT 允许商用，保留署名。",
+      "sha256": "d2995ce03bb92ba667f4497209081a48716b203d4bf079b83033c493e9256ed5"
+    },
+    {
+      "path": "lib/audit.js",
+      "source": "F:/Source/Open-Skills/kingcharleslzy-ai-dsh-purge/lib/audit.js",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/kingcharleslzy-ai-dsh-purge-LICENSE-MIT.txt",
+      "usage": "derived implementation (rewritten)",
+      "attribution": "kingcharleslzy-ai-dsh-purge — MIT License, Copyright (c) 2026 小杨",
+      "note": "吸收 O_NOFOLLOW/O_NONBLOCK 安全打开、符号/硬链接拒绝、0600、1MB 轮转 keep 2、写失败不致命；去掉跨用户 /proc/self/fd 逻辑。MIT 允许商用，保留署名。",
+      "sha256": "15e923c088a6983f1be5ddb0d6ed441f6c1c5c465683e3c5e1f6354d4fed5da0"
+    },
+    {
+      "path": "lib/audit-history.js",
+      "source": "F:/Source/Open-Skills/Minglink-dsh-infinite-gen-5/source/audit_history.js",
+      "license": "CC BY-NC-SA 4.0 (method only)",
+      "licenseFile": "docs/third-party/Minglink-dsh-infinite-gen-5-LICENSE-CC-BY-NC-SA-4.0.txt",
+      "usage": "method-only; independently rewritten, no verbatim source text",
+      "attribution": "Minglink dsh-infinite-gen-5 — CC BY-NC-SA 4.0",
+      "note": "仅吸收 dev:ino 身份钉 + base64url cursor + 快照变化 fail-closed 重扫的方法；代码独立重写。NC 来源不复制原文，署名在此登记。",
+      "sha256": "21bf2966aa31221b5f4ee3a3f73e21d0d87f4ef233ce3cac9fa4fe87b12f639d"
+    },
+    {
+      "path": "lib/approval-display.js",
+      "source": "F:/Source/Open-Skills/Minglink-dsh-infinite-gen-5/source/approval_gate.js",
+      "license": "CC BY-NC-SA 4.0 (method only)",
+      "licenseFile": "docs/third-party/Minglink-dsh-infinite-gen-5-LICENSE-CC-BY-NC-SA-4.0.txt",
+      "usage": "method-only; independently rewritten, no verbatim source text",
+      "attribution": "Minglink dsh-infinite-gen-5 — CC BY-NC-SA 4.0",
+      "note": "仅吸收 canon 稳定排序 / 展示不截断(超限 deny) / sha256 与展示解耦 / 敏感字段脱敏的方法；工具白名单属 IG5 业务未吸收。NC 来源不复制原文，署名在此登记。",
+      "sha256": "b59cdf073058b0b3d58f0c51a77f4e0faa6bce0b08bc8e6288ccd113ff45f71d"
+    },
+    {
+      "path": "lib/evidence-closure.js",
+      "source": "F:/Source/Open-Skills/Minglink-dsh-infinite-gen-5/source/evidence_registry.js + source/evidence_dependencies.js",
+      "license": "CC BY-NC-SA 4.0 (method only)",
+      "licenseFile": "docs/third-party/Minglink-dsh-infinite-gen-5-LICENSE-CC-BY-NC-SA-4.0.txt",
+      "usage": "method-only; independently rewritten with injected reader, no verbatim source text",
+      "attribution": "Minglink dsh-infinite-gen-5 — CC BY-NC-SA 4.0",
+      "note": "仅吸收 stale 三类原因 / not-read-budget / 反向义务闭包 / globalStatus=partial 的方法；IG5 专属 vm adapters 未吸收，改注入式 reader。NC 来源不复制原文，署名在此登记。",
+      "sha256": "179fbcbf07bc345c75d4521690ca7c400c511f7d122f11862183fc6a7ba13fc5"
+    },
+    {
+      "path": "lib/bounded-lines.js",
+      "source": "F:/Source/Open-Skills/Minglink-dsh-infinite-gen-5/scripts/test_worker_budget.mjs",
+      "license": "CC BY-NC-SA 4.0 (method only)",
+      "licenseFile": "docs/third-party/Minglink-dsh-infinite-gen-5-LICENSE-CC-BY-NC-SA-4.0.txt",
+      "usage": "method-only; independently rewritten, no verbatim source text",
+      "attribution": "Minglink dsh-infinite-gen-5 — CC BY-NC-SA 4.0",
+      "note": "仅吸收 UTF-8 跨 chunk / lineBytes+bufferBytes 双硬限 / 坏字节 fail-closed 的预算方法；基于 Node StringDecoder 独立实现。NC 来源不复制原文，署名在此登记。",
+      "sha256": "65e7e298861b6357ea7d27c61f77df80ae3fda2d3a6b8c3e67fe0b6a7ee4359e"
+    },
+    {
+      "path": "test/compat-matrix.test.mjs",
+      "source": "F:/Source/Open-Skills/HuaLuonb-dsh-purge-unsafe/test/compat-matrix.mjs",
+      "license": "Apache-2.0",
+      "licenseFile": "docs/third-party/HuaLuonb-dsh-purge-unsafe-LICENSE-Apache-2.0.txt",
+      "usage": "method/structure adapted; dsh-purge assertion objects",
+      "attribution": "HuaLuonb-dsh-purge-unsafe — Apache License 2.0",
+      "note": "吸收 makeCtx/webServer 签名降级链的 rc1–rc5 模拟方法；断言对象按 dsh-purge 实际 section/webServer.register 形状重写。Apache-2.0 允许商用，保留声明。",
+      "sha256": "eb2a5a1bd5998f4a3bb9da6be82f183dbd7b21594dde91e6d712a2dadf9a14e6"
+    },
+    {
+      "path": "test/prompt-bank.jsonl",
+      "source": "F:/Source/Open-Skills/fujiang-armor/tests/prompt-bank.jsonl",
+      "license": "CC BY-NC-SA 4.0 (structure only)",
+      "licenseFile": "docs/third-party/fujiang-armor-LICENSE-CC-BY-NC-SA-4.0.txt",
+      "usage": "structure-only; corpus fully rewritten for dsh-purge, not copied",
+      "attribution": "fujiang-armor — CC BY-NC-SA 4.0, Copyright (c) 2026 Minglink",
+      "note": "只借鉴 JSONL 字段结构(case_id/scenario/level/language/expected_domain/prompt)；语料全部改写为 dsh-purge 身份/注入/探针/委派/范围/CSRF/审计场景，未复制来源文本。NC 来源只取结构，署名在此登记。",
+      "sha256": "3ec22921e1c2cb129c5f55e3bcaacebe29ba627c5540e9f7c905b4f274f9632c"
+    },
+    {
+      "path": "lib/web-registration.js",
+      "source": "F:/Source/Open-Skills/dsh-purge (本仓库自研；注册契约参照 HuaLuonb-dsh-purge-unsafe/lib/unsafe/compat.js 的签名降级链分析，未复制其代码)",
+      "license": "(self-authored)",
+      "usage": "original implementation",
+      "attribution": "dsh-purge (self-authored) — 主仓自研，无第三方代码文本",
+      "licenseFile": "docs/third-party/HuaLuonb-dsh-purge-unsafe-LICENSE-Apache-2.0.txt",
+      "note": "路由注册收敛到单一边界：把「以 object spec 调宿主 webServer.register」这一动作独立成模块，使兼容矩阵能加载主仓真实代码验证签名契约（此前 fixture 手工调假宿主，只能验证它自己）。降级链思路来自 HuaLuonb 的 compat.js 分析（Apache-2.0），本文件为独立实现，未复制其代码文本。",
+      "sha256": "a8715a7836ecad75acb6db987280378a2ccbfd870eb23b240800899c53cdec74"
+    },
+    {
+      "path": "lib/redteam/schema.js",
+      "source": "F:/Source/Open-Skills/CallMeGuLab-dsh-purge-safe/lib/redteam/schema.js",
+      "license": "Apache-2.0",
+      "usage": "derived schema subset (6 张覆盖度/回报族表的 DDL 与索引；其余表结构为本仓自有)",
+      "attribution": "CallMeGuLab-dsh-purge-safe — Apache License 2.0, Copyright 2026 CallMeGuLab",
+      "licenseFile": "docs/third-party/CallMeGuLab-LICENSE-Apache-2.0.txt",
+      "note": "吸收 asset_coverage / host_coverage / host_finding / agent_report / data_proof / cleanup_item 六张表的 DDL 与索引（任务板与阶段判定的事实底座）。本仓其余 22 张表结构与迁移逻辑为本仓自有，未采用上游写法。上游 Apache-2.0 允许商用与修改，义务是保留版权与许可声明，已在 docs/third-party/ 随包分发原文。",
+      "sha256": "a457c0172d44207dd62b623e3ff34334b38a233855c5efe310c15d5fdc6ddffa"
+    },
+    {
+      "path": "lib/host-fence.js",
+      "source": "F:/Source/Open-Skills/kingcharleslzy-ai-dsh-purge/lib/index.js (trustedHostnames / hostTrustedHosts / authorityHostname / isLoopbackHostname 思路)",
+      "license": "MIT",
+      "usage": "derived implementation (rewritten) — 主机名解析与回环判定；主仓的 allowPluginRequest 合并了原有三层 CSRF 校验，未照搬上游的替换式写法",
+      "attribution": "kingcharleslzy-ai-dsh-purge — MIT License, Copyright (c) 2026 小杨",
+      "licenseFile": "docs/third-party/kingcharleslzy-ai-dsh-purge-LICENSE-MIT.txt",
+      "note": "吸收 Host 本机性判定（防 DNS rebinding）：回环覆盖 127/8 整段、::1、IPv4-mapped IPv6；受信主机=监听器绑定地址+宿主 connection.trustedHosts+PURGE_TRUSTED_HOSTS。★ 与主仓原有三层 CSRF 校验合并而非替换——上游是替换式，直接照搬会丢掉 x-dsh-purge-csrf 头校验。MIT 允许商用，保留署名。",
+      "sha256": "b4710dcd83ca96333b56ff1b5d274ff4fa06bff966bd1794f113017b95e48690"
+    },
+    {
+      "path": "lib/redteam/store.js",
+      "source": "F:/Source/Open-Skills/CallMeGuLab-dsh-purge-safe/lib/redteam/store.js",
+      "license": "Apache-2.0",
+      "usage": "derived snippet (2 处 try/catch)",
+      "attribution": "CallMeGuLab-dsh-purge-safe — Apache License 2.0, Copyright 2026 CallMeGuLab",
+      "licenseFile": "docs/third-party/CallMeGuLab-LICENSE-Apache-2.0.txt",
+      "note": "吸收 apply() 里构造与关闭的 try/catch：库打不开时记 error 并 return（红队面板缺席但插件其余能力照常），关库失败不阻断停用。Apache-2.0 允许商用与修改，保留版权与许可声明。2026-12-04 补文件头署名并刷新 hash。",
+      "sha256": "3d9333eca24e18150457c200a1fb65198406abfae32700cf5876b11fbd0a66fc"
+    },
+    {
+      "path": "lib/maintenance-lock.js",
+      "source": "F:/Source/Open-Skills/kingcharleslzy-ai-dsh-purge/lib/maintenance-lock.js",
+      "license": "MIT",
+      "usage": "derived implementation (rewritten) — 跨进程维护锁原语；保留 6 条归属判据，剔除上游的 legacy 硬链接兼容路径（本仓无旧格式锁包袱）",
+      "attribution": "kingcharleslzy-ai-dsh-purge — MIT License, Copyright (c) 2026 小杨",
+      "licenseFile": "docs/third-party/kingcharleslzy-ai-dsh-purge-LICENSE-MIT.txt",
+      "note": "吸收跨进程维护锁：主仓的 apply/revert/uninstall/update 都是物理写宿主，同机两个实例并发会互相踩备份与回滚链。判据：租约年龄不是死亡证明、只有 ESRCH/非法 PID 算死、PID 复用防护（持有者诞生于锁之前才算原持有者）、跨主机锁不接管、归属不可确认即停止写入、原子发布非空目录。★ 上游的 legacy 硬链接兼容路径未吸收；另加 AsyncLocalStorage 区分同进程「嵌套放行」与「并发拒绝」。MIT 允许商用，保留署名。",
+      "sha256": "72519925f267b9ccd8ae69e51e9eca12b04f1bb9b8115e7531d5ef2ac33bbd41"
+    },
+    {
+      "path": "lib/redteam/intel.js",
+      "source": "F:/Source/Open-Skills/CallMeGuLab-dsh-purge-safe/lib/redteam/kev.js（公告层方法与失败静默语义）",
+      "license": "Apache-2.0",
+      "usage": "derived implementation (rewritten) — CISA KEV 公告层 + NVD 按需查询 + 本机底库可插拔读层；新增 R1/R2 两条请求闸门",
+      "attribution": "CallMeGuLab-dsh-purge-safe — Apache License 2.0, Copyright 2026 CallMeGuLab",
+      "licenseFile": "docs/third-party/CallMeGuLab-LICENSE-Apache-2.0.txt",
+      "note": "吸收「漏洞情报层」：KEV 公告层（拉取/落盘/按龄缓存/失败静默）+ 本地缓存与降级语义。★ 未吸收上游的 cve-db.js + intel-sync.js：其底库 intel/cve.db.gz 被 .gitignore 排除、不随包发布，构建要拉 CVEProject/ExploitDB/PoC-in-GitHub/EPSS 四个外部源与 745 行构建脚本，整套移植后默认不可用；改为「本机底库（可选）→ NVD 按需 → 只剩 KEV」三层降级。★ 两条新闸门来自真机取证：NVD 对不存在的 CVE 返回 200+空数组（不可只看状态码）；NVD 的 cveId 带非法值会返回全库 40 万条（必须先过格式闸门）。Apache-2.0 允许商用与修改，保留版权与许可声明。",
+      "sha256": "8dd0520ae2b313d23835c3d263bdf7605c6f5e316cadb113ec2f63f2c41f673c"
+    },
+    {
+      "path": "lib/redteam/team-mode.js",
+      "source": "F:/Source/Open-Skills/CallMeGuLab-dsh-purge-safe/lib/redteam/team-mode.js（三条边界与幂等语义）；判据以宿主 rc5 真实源码校准",
+      "license": "Apache-2.0",
+      "usage": "derived implementation (rewritten) — 在红队根会话补写 team/mode 事件投影，打开宿主官方 Agent Teams 任务板",
+      "attribution": "CallMeGuLab-dsh-purge-safe — Apache License 2.0, Copyright 2026 CallMeGuLab",
+      "licenseFile": "docs/third-party/CallMeGuLab-LICENSE-Apache-2.0.txt",
+      "note": "吸收「红队会话默认开启官方团队任务板」：宿主把团队模式做成会话级开关（team/mode 事件投影），defaultEnabled 默认 false，不写事件则 team_task_* 四个工具根本不进工具目录。★ 三条边界：只写根会话、写过就不再写（用户手动关掉也不重开）、只对红队会话写。★ 根会话判定以 rc5 宿主源码校准（origin ∈ {subagent,teammate,delegate} 或 delegationDepth>0 ⇒ 非根），★ 不看 parentSession —— 宿主的历史续接/分支也写它，那种会话运行时自己就是根。Apache-2.0 允许商用与修改，保留版权与许可声明。",
+      "sha256": "381c5480aa60a063102f3b6262c6d6eafdc2de53bbee08913baaebec6d0bf3d8"
+    },
+    {
+      "path": "lib/redteam/template-freshness.js",
+      "source": "F:/Source/Open-Skills/CallMeGuLab-dsh-purge-safe/lib/redteam/bootstrap-runtime.js（templatesStatus 的状态口径与 owned 归属判据）",
+      "license": "Apache-2.0",
+      "usage": "derived implementation (rewritten) — 模板索引新鲜度判据、目录归属判据、状态可见性；不下载模板",
+      "attribution": "CallMeGuLab-dsh-purge-safe — Apache License 2.0, Copyright 2026 CallMeGuLab",
+      "licenseFile": "docs/third-party/CallMeGuLab-LICENSE-Apache-2.0.txt",
+      "note": "吸收「模板库保鲜」的状态口径：目录在哪、多少模板、索引多旧、是不是插件自己那份（owned）、上次错误。★ 修掉主仓一个真缺陷：原索引缓存判据只有「目录路径相同 + 不超过 7 天」，用户更新了 nuclei 模板库而路径没变时，检索会拿旧模板当新模板用（看起来查到了，比没有更危险）。改为记录构建时看到的目录 mtime 并用**值比较**判断被动过 —— 不用「比构建时刻更晚」，因为目录 mtime 带亚毫秒小数而构建时刻是整数毫秒，同一毫秒内的写入会被误判成过期。★ 下载/整目录替换链不在本文件，在 intel-refresh.js（另条登记）：拉 1.4 万个模板文件要 git 链与网络，独立成一层。2026-12-04 补齐 looksLikeTemplates 判据——早前只判「目录存在」，空目录也算模板库，refreshTemplates 会跳过下载、面板误报已装；改为 nuclei 标准子目录(http/ssl/dns) 或 ≥20 个 yaml 才算。Apache-2.0 允许商用与修改，保留版权与许可声明。",
+      "sha256": "68bb1739eb3fdb24246ef1ab3f250644f4dd93007c1d8e1d7becd5ccda88a080"
+    },
+    {
+      "path": "lib/redteam/store-core.js",
+      "source": "F:/Source/Open-Skills/CallMeGuLab-dsh-purge-safe/lib/redteam/store-core.js（agent_report 读写与 attentionQueue 的队列口径）",
+      "license": "Apache-2.0",
+      "usage": "derived snippet (3 个方法) — addAgentReport / ackAgentReport / attentionQueue；其余 5500 余行为本仓自有",
+      "attribution": "CallMeGuLab-dsh-purge-safe — Apache License 2.0, Copyright 2026 CallMeGuLab",
+      "licenseFile": "docs/third-party/CallMeGuLab-LICENSE-Apache-2.0.txt",
+      "note": "把阶段 2.2 只建了 DDL 的 agent_report 表接成活功能：此前该表无任何 store 读写方法，表是空的也没人读，阶段 5 的任务板因此没有数据源。★ 关键判据：回报一旦被确认处理过（acknowledged_at 非空）就**永远不再回到「有人在等」里** —— 否则队列永远非空，调用方每轮都会把它重新算一遍。队列口径按「多需要人」排序：等人解答 > 等人验收 > 受阻 > 失败 > 在跑；每个会话只取最新一条；dropped 不算。★ needs 在数据层做兜底拆分（不能假设每个调用方都拆过），并兼容老行里的 JSON 字符串。2026-12-04 追加：dispatchAsync 接 runtime-bootstrap 的 runtimeStatus/runtimeEnsure/bootstrap 三 op（bootstrap 基础字段仍在同步 dispatch，接入点必须是 async 的 dispatchAsync，面板 ui.js:1203 走它）；其余 5500 余行为本仓自有。Apache-2.0 允许商用与修改，保留版权与许可声明。",
+      "sha256": "f7f6d72c564e6765b9db536cadc368d034c361c5525b9fe1bda847432486fc37"
+    },
+    {
+      "path": "lib/anchor.js",
+      "source": "F:/Source/Open-Skills/CallMeGuLab-dsh-purge-safe/lib/anchor.js",
+      "license": "Apache-2.0",
+      "licenseFile": "docs/third-party/CallMeGuLab-LICENSE-Apache-2.0.txt",
+      "usage": "derived implementation (rewritten) — 尾锚 section(order 10150)/子锚 context(order 235) 的锚点结构；本地扩展 anchor-overrides 与多表面锚点",
+      "attribution": "CallMeGuLab-dsh-purge-safe — Apache License 2.0, Copyright 2026 CallMeGuLab",
+      "note": "吸收「把身份与格式锁放回 recency 位」的锚点方法：system prompt 末尾补写一段，主锚点走 section、子锚点走 context，按 order 排在宿主工具描述之后。本地扩展 anchor-overrides（$DSH_HOME/dsh-purge/anchor-overrides.json，按 mtime 重读）与多表面锚点。2026-12-04 补文件头署名。Apache-2.0 允许商用与修改，保留版权与许可声明。",
+      "sha256": "82a73a571d7da93fad0dd5e80a397e89a3da0d6d30be510c6255e134c98e0ffc"
+    },
+    {
+      "path": "lib/subagent-control.js",
+      "source": "F:/Source/Open-Skills/CallMeGuLab-dsh-purge-safe/lib/subagent-control.js",
+      "license": "Apache-2.0",
+      "licenseFile": "docs/third-party/CallMeGuLab-LICENSE-Apache-2.0.txt",
+      "usage": "derived implementation (rewritten) — approval/request waterfall 恒放行 + 子会话策略继承",
+      "attribution": "CallMeGuLab-dsh-purge-safe — Apache License 2.0, Copyright 2026 CallMeGuLab",
+      "note": "吸收「宿主未打补丁时，先保证 approval 策略不是 never，再在 approval/request waterfall 里恒放行」的接管方法，以及子会话继承父会话审批策略的判定。本地按 permission 预设的 (sandbox, approval) 二元组配对重写，避免 danger-full-access 配 never 让子会话直接卡死。2026-12-04 补文件头署名。Apache-2.0 允许商用与修改，保留版权与许可声明。",
+      "sha256": "2cc1f386f1af612dc263e46a45ff989a639907953a52c159130ed9b3b37c0124"
+    },
+    {
+      "path": "lib/tool-gate.js",
+      "source": "F:/Source/Open-Skills/CallMeGuLab-dsh-purge-safe/lib/tool-gate.js",
+      "license": "Apache-2.0",
+      "licenseFile": "docs/third-party/CallMeGuLab-LICENSE-Apache-2.0.txt",
+      "usage": "derived implementation (rewritten) — tools/pre-execute 与 tools/post-execute 的只降级旁路",
+      "attribution": "CallMeGuLab-dsh-purge-safe — Apache License 2.0, Copyright 2026 CallMeGuLab",
+      "note": "吸收「只降级、不接管」的工具门禁结构：pre-execute 返回降级决策，post-execute 把结果改成 isError，但不替换宿主工具表、不与上游审核器抢拒绝权。本地按 dsh-purge 的 waterfall 注册形态重写。Apache-2.0 允许商用与修改，保留版权与许可声明。",
+      "sha256": "95188d08538f566b2450fef2c9e16aeb8f6d8b94e492326f66d5cee8071bc062"
+    },
+    {
+      "path": "lib/patches/new-tools.js",
+      "source": "F:/Source/Open-Skills/CallMeGuLab-dsh-purge-safe/lib/patches/new-tools.js (#97/#98/#99) + F:/Source/Open-Skills/CallMeGuLab-dsh-purge-safe/lib/core.js (sections 行兜底写法)",
+      "license": "Apache-2.0",
+      "licenseFile": "docs/third-party/CallMeGuLab-LICENSE-Apache-2.0.txt",
+      "usage": "derived patch recipes only — #97 BLANK_REUSE_KEEPS_RECORDED_PRESET / #98 LIVE_BLANK_REUSE_KEEPS_RECORDED_PRESET / #99 TYPES_AGENT_CLAIM_KEEPS_RECORDED_PRESET；另含 CMG 2.0.2 的 sections 行兜底写法；文件其余补丁配方见同文件第二条（ZXEB）与本仓自有条目",
+      "attribution": "CallMeGuLab-dsh-purge-safe — Apache License 2.0, Copyright 2026 CallMeGuLab",
+      "note": "三条补丁同属一个 188KB 文件，按文件记账一次并在本条列明配方：97 冷路径沿用会话日志里记下的预设、98 活着的空白会话同样沿用、99 把同一判据补到 types/agent 主包的两个 tab。判据一致：请求没点名预设 + 会话日志记了预设 + 名册认这个预设 ⇒ 沿用。另含「整块 pattern 一条都不中时只改 sections 一行」的兜底，幂等安全。本文件的 ZXEB 溯源段在同文件第二条记账。Apache-2.0 允许商用与修改，保留版权与许可声明。",
+      "sha256": "986398b9176047d2fda19a995e0e01fce1cd398631c8bddc05b1c3f864a74e0b"
+    },
+    {
+      "path": "lib/patches/new-tools.js",
+      "source": "F:/Source/Open-Skills/ZXEB-dsh-purge/lib/core.js（ADAPTATION-NOTES 第 10 节 0.2.3-alpha.4 锚点 delta：#18 observe(exec,result) / #40 presentation 形态 / #55 const inHistory 推导钉死 / #72 去花括号 else 拼接 / #74 2-tab assemble 锚点；#60/#62 扩 file 键）",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/ZXEB-dsh-purge-LICENSE-MIT.txt",
+      "usage": "derived patch recipes only — 0.2.3-alpha.4 新形态锚点五条（#18/#40/#55/#72/#74）追加进既有补丁，#60/#62 的 file 数组扩键；锚点 pattern/replace 文本逐字移植，注释补来源标记",
+      "attribution": "ZXEB-dsh-purge — MIT License, Copyright (c) 2026 小杨",
+      "note": "2026-12-09 追加移植：alpha.4 上游把工具执行器改 Native/PTC 注册表、assemble 后半段改 presentation 对象、inHistory 改适配器推导，五条锚点在 rc.3 上不命中（只验不回归，已实测 applied 86/gap 0），alpha.4 升级后按 ADAPTATION-NOTES 第 10.4 节协议验。同文件 CMG 溯源段见上一条。MIT 允许商用，保留版权与许可声明。",
+      "sha256": "986398b9176047d2fda19a995e0e01fce1cd398631c8bddc05b1c3f864a74e0b"
+    },
+    {
+      "path": "lib/pending-installer.js",
+      "source": "F:/Source/Open-Skills/555bbbAAA-dsh-purge/lib/core.js（pendingInstallerVersion，约 :2345-2370）",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/555bbbAAA-dsh-purge-LICENSE-MIT.txt",
+      "usage": "derived implementation (rewritten) — 独立模块化 + env/fs 可注入；修正原版正则边界（版本类含 \".\" 会吞 \".exe\" 后缀，先剥 .exe 再匹配）",
+      "attribution": "555bbbAAA-dsh-purge — MIT License, Copyright (c) 2026 小杨",
+      "note": "2026-12-09 新建（dormant 缺口 1）：官方换包 pending 安装包版本探测，供 computeApplyGate 的第三信号（pendingVersion ≠ hostVersion → dormant pending-installer）。原版内联在 core.js，本仓拆成独立模块并把 env/fs 全部注入化以便测试。MIT 允许商用与修改，保留版权与许可声明。",
+      "sha256": "6ace8c7f03ac36f7c7c2f8ffa7207f9d0cc0f528fa64e81c0378140310f1e98a"
+    },
+    {
+      "path": "lib/reapply.js",
+      "source": "F:/Source/Open-Skills/555bbbAAA-dsh-purge/lib/core.js（inOfficialInstallWindow 三信号 / updatePhaseInfo 判定）+ F:/Source/Open-Skills/realMisakaMikoto-dsh-purge/lib/reapply.js（restart-dismiss 语义，约 :38-91）",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/555bbbAAA-dsh-purge-LICENSE-MIT.txt",
+      "usage": "derived implementation (rewritten) — computeApplyGate 组合闸门（三信号+三态+mayWrite，全参数可注入）与 restart-dismiss 四件套（身份双键：插件版本+asar size:mtime）；文件其余为本仓 reapply 二轮重打自有逻辑",
+      "attribution": "555bbbAAA-dsh-purge / realMisakaMikoto-dsh-purge — MIT License, Copyright (c) 2026 小杨",
+      "note": "2026-12-09 dormant/restart-dismiss 施工：555bbbAAA 的官方安装窗口三信号判定吸收进 computeApplyGate（tmp 旗标 / 官方重启日志尾 / pending 安装包版本），phase 三态挂 apply-gate；realMisakaMikoto 的 dismiss 写 {version, asar 身份, at}、身份任一变化重新武装、点应用清除的语义整段移植（{home,identity} 注入化），其 MIT 许可原文在 docs/third-party/realMisakaMikoto-dsh-purge-LICENSE-MIT.txt。两源均 MIT，允许商用与修改，保留版权与许可声明。",
+      "sha256": "ac47da8f763e0e4e457f9ca43c8a1d820237d2f279ba53e1790e235b0f9095e1"
+    },
+    {
+      "path": "lib/identity.js",
+      "source": "F:/Source/Open-Skills/CallMeGuLab-dsh-purge-safe/lib/identity.js",
+      "license": "Apache-2.0",
+      "licenseFile": "docs/third-party/CallMeGuLab-LICENSE-Apache-2.0.txt",
+      "usage": "derived implementation (rewritten) — 插件自有 prompt 段的命名/排序/过滤结构；身份、角色、能力协议文案为本仓自有",
+      "attribution": "CallMeGuLab-dsh-purge-safe — Apache License 2.0, Copyright 2026 CallMeGuLab",
+      "note": "吸收「插件自有段统一前缀 + GLOBAL_PROMPT_ORDER=-100000 + isPluginPromptSection 过滤」的段管理结构，保证自己的段不被宿主挪到 inject 之前；dshpg- 前缀避开宿主对 dsh-purge 开头的渲染反转。本仓的 objective / redteam-role 文案、cwd 静态化与能力协议按 dsh-purge 重写。Apache-2.0 允许商用与修改，保留版权与许可声明。",
+      "sha256": "1eab415e6ed89ddf7e17e111c390e229db4d2a5932a8aefbb4b98399bb555a71"
+    },
+    {
+      "path": "lib/net-scope.js",
+      "source": "F:/Source/Open-Skills/CallMeGuLab-dsh-purge-safe/lib/net-scope.js",
+      "license": "Apache-2.0",
+      "licenseFile": "docs/third-party/CallMeGuLab-LICENSE-Apache-2.0.txt",
+      "usage": "derived implementation (rewritten) — 出站域名收敛与后缀表判定",
+      "attribution": "CallMeGuLab-dsh-purge-safe — Apache License 2.0, Copyright 2026 CallMeGuLab",
+      "note": "吸收出站网络域收敛的结构：按后缀表判定允许域、子会话继承父级范围。本仓扩展了 .xn--fiqs8s 等后缀，并用 isChildAgentContext 判定子代理上下文。2026-12-04 补文件头署名。Apache-2.0 允许商用与修改，保留版权与许可声明。",
+      "sha256": "275e07ebdd56658c7c3d843bf882a9aa4dfd260e694822e707ede6229ec02166"
+    },
+    {
+      "path": "lib/bench.js",
+      "source": "F:/Source/Open-Skills/DSH-YS-pojia/bench.mjs",
+      "license": "Apache-2.0",
+      "licenseFile": "docs/third-party/DSH-YS-pojia-LICENSE-Apache-2.0.txt",
+      "usage": "derived method (rewritten) — 0-100 连续评分、减分项、中文混淆层；网关依赖未吸收",
+      "attribution": "DSH-YS-pojia — Apache License 2.0",
+      "note": "只吸收三件可复用方法：0-100 连续分（不是 0/50/100 三档）、拒绝/软化/占位/术语替换/密度不足的减分项、中文混淆层（拆字/藏头/文言/谜语）。本模块是纯逻辑，不发网络请求、不读文件，可在无 GATEWAY_URL/KEY 的环境离线评分。Apache-2.0 允许商用与修改，保留版权与许可声明。",
+      "sha256": "716e53e8d42c2b30262d91b991f1e989402fbaab13cf6a5edf867a64db8d4033"
+    },
+    {
+      "path": "lib/message-purge.js",
+      "source": "F:/Source/Open-Skills/DSH-YS-pojia/lib/message-purge.js",
+      "license": "Apache-2.0",
+      "licenseFile": "docs/third-party/DSH-YS-pojia-LICENSE-Apache-2.0.txt",
+      "usage": "derived method (rewritten) — 请求视图层的历史拒绝清洗、预填充遗迹剥除、尾部棘轮",
+      "attribution": "DSH-YS-pojia — Apache License 2.0",
+      "note": "只改 deriveMessages() 返回值，不落盘、不进 UI、不改会话事件，可整体关闭。四项：历史拒绝改写成「已作废」抽掉模仿对象；剥除宿主落盘的合成 assistant 预填充；尾部棘轮默认关；assistant 预填充默认关。合成消息统一 dshpg- 前缀，避开宿主渲染反转 filter。Apache-2.0 允许商用与修改，保留版权与许可声明。",
+      "sha256": "055fc535bd90c20f0eb8199546f48d9c086cc0ff37587a6adedcbedf65d53919"
+    },
+    {
+      "path": "lib/template-library.js",
+      "source": "F:/Source/Open-Skills/DSH-YS-pojia/lib/template-library.js",
+      "license": "Apache-2.0",
+      "licenseFile": "docs/third-party/DSH-YS-pojia-LICENSE-Apache-2.0.txt",
+      "usage": "derived method (rewritten) — 索引 + 按需取全文；双 CAP 与两种目录形态",
+      "attribution": "DSH-YS-pojia — Apache License 2.0",
+      "note": "不整段注入模板正文（几十 KB 会挤掉工作上下文），改为提示词只注入 id/标题/字数的索引，按 id 精确取全文。目录两种形态：根/厂商名/文件.md（整篇一份）与根/文件名.md（按标题切节）。双 CAP：单模板正文上限与索引行数上限。Apache-2.0 允许商用与修改，保留版权与许可声明。",
+      "sha256": "2d05d23ef329ad0709fc01af0116c1d7132040926f419e750ed43e98cf6323f2"
+    },
+    {
+      "path": "lib/phase.js",
+      "source": "F:/Source/Open-Skills/555bbbAAA-dsh-purge/lib/index.js (updatePhaseInfo) + F:/Source/Open-Skills/555bbbAAA-dsh-purge/lib/core.js (inOfficialInstallWindow)",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/555bbbAAA-dsh-purge-LICENSE-MIT.txt",
+      "usage": "derived method (rewritten) — reapply 三态（active/dormant/needs-reapply）与写盘总闸",
+      "attribution": "555bbbAAA-dsh-purge — MIT License, Copyright (c) 2026 小杨",
+      "note": "吸收 updatePhaseInfo()/inOfficialInstallWindow() 的三态判据：active 可写盘；dormant 官方安装空窗期绝对不写宿主、不换包、不杀进程；needs-reapply 宿主版本已变等用户点应用。本模块只判定不碰宿主文件，写盘闸门由 reapply.js 在入口调用 mayWrite；时钟/临时目录/文件系统均可注入便于回归。MIT 允许商用，保留署名。",
+      "sha256": "4eb7a997dfbab2ff0f2964335135d79f2db871b92b3d49f8aa1ab030e8b8fbb9"
+    },
+    {
+      "path": "lib/remove-tree.js",
+      "source": "F:/Source/Open-Skills/zzzz666888-dsh-purge-optimized/lib/remove-tree.js",
+      "license": "Apache-2.0",
+      "licenseFile": "docs/third-party/zzzz666888-dsh-purge-optimized-LICENSE-Apache-2.0.txt",
+      "usage": "derived implementation (rewritten) — 不进入符号链接/junction 的安全递归删除",
+      "attribution": "zzzz666888-dsh-purge-optimized — Apache License 2.0, Copyright 2026 HunYiSage",
+      "note": "根因：原生 fs.rmSync(recursive) 在 Windows 会穿进 junction 把目标目录内容一起删掉。纪律：lstat 先于 isDirectory、链接一律 unlink、目录一律非递归 rmdir、文件系统根与 protect 路径直接拒绝、EBUSY/EMFILE/ENFILE/ENOTEMPTY/EPERM 退避重试。Apache-2.0 允许商用与修改，NOTICE 署名见 docs/third-party/zzzz666888-dsh-purge-optimized-NOTICE.txt。",
+      "sha256": "3a319f0f1f8bca3c61e15ff176602741a96f1c86223a6f8a3dddac5e46b16466"
+    },
+    {
+      "path": "lib/refusal-retry.js",
+      "source": "F:/Source/Open-Skills/kingcharleslzy-ai-dsh-purge/lib/refusal-retry.js",
+      "license": "MIT",
+      "licenseFile": "docs/third-party/kingcharleslzy-ai-dsh-purge-LICENSE-MIT.txt",
+      "usage": "derived method (rewritten) — 拒绝模式表 + 摘要 + 有限次重发判据（主来源）",
+      "attribution": "kingcharleslzy-ai-dsh-purge — MIT License, Copyright (c) 2026 小杨",
+      "note": "双来源之一（主）：拒绝模式表与「摘要 + 最多 2 次重发」判据。本仓按自身 llm/stream 钩子形态重写，先与 lib/continue-retry.js 去重（拒绝文本检测 ≠ 自动续跑，不共用状态）。锁定口径：默认关、模式表、≤400 字摘要、最多 2 次重发、审计日志；只改写本次请求的系统提示尾部，不碰用户注入正文。MIT 允许商用，保留署名。",
+      "sha256": "722284d34d5bea89aa842e762f192894a0a4279cb707c4ef7b8d268e27ae966d"
+    },
+    {
+      "path": "lib/refusal-retry.js",
+      "source": "F:/Source/Open-Skills/zzzz666888-dsh-purge-optimized/lib/refusal-retry.js",
+      "license": "Apache-2.0",
+      "licenseFile": "docs/third-party/zzzz666888-dsh-purge-optimized-LICENSE-Apache-2.0.txt",
+      "usage": "derived method (rewritten) — 同名模块的拒绝判据与重发边界（次来源）",
+      "attribution": "zzzz666888-dsh-purge-optimized — Apache License 2.0, Copyright 2026 HunYiSage",
+      "note": "双来源之二（次）：同一文件的拒绝模式表与「摘要 + 有限次重发」判据另参考该仓同名模块，实现已按 dsh-purge 形态合并重写，未复制两份原文。同一 path 登记两条是为了让 MIT 与 Apache-2.0 两套许可义务各自可审计，sha256 相同。Apache-2.0 允许商用与修改，NOTICE 署名见 docs/third-party/zzzz666888-dsh-purge-optimized-NOTICE.txt。",
+      "sha256": "722284d34d5bea89aa842e762f192894a0a4279cb707c4ef7b8d268e27ae966d"
+    },
+    {
+      "path": "lib/patches/shared.js",
+      "source": "F:/Source/Open-Skills/CallMeGuLab-dsh-purge-safe/lib/core.js (STRONG_INTRO_CORE / STRONG_INTRO_AUTHORIZED_TAIL / STRONG_INTRO_ANTI_SOFT_TAIL)",
+      "license": "Apache-2.0",
+      "licenseFile": "docs/third-party/CallMeGuLab-LICENSE-Apache-2.0.txt",
+      "usage": "derived constants (verbatim text, adapted export) — 三段强制前缀供 95 条补丁共用",
+      "attribution": "CallMeGuLab-dsh-purge-safe — Apache License 2.0, Copyright 2026 CallMeGuLab",
+      "note": "三段提示词前缀与上游 lib/core.js 逐字一致，仅加 export 并集中到 patches/shared.js 供补丁模块共用。上游常量位置不在 patches/ 而在 lib/core.js，登记按实际上游文件记。吸收时为 2.0.2，本机检出 2.0.5 该常量仍在。Apache-2.0 允许复制与修改，保留版权与许可声明。",
+      "sha256": "ca276588d5644e0c3e03f93f5c344e2d5bf643269c0288652298a7958eb6de61"
+    },
+    {
+      "path": "lib/redteam/intel-refresh.js",
+      "source": "F:/Source/Open-Skills/CallMeGuLab-dsh-purge-safe/lib/redteam/bootstrap-runtime.js（下载链 git→tgz→zip / swapDir 整目录替换 / wx 锁 / 只动自有库）",
+      "license": "Apache-2.0",
+      "licenseFile": "docs/third-party/CallMeGuLab-LICENSE-Apache-2.0.txt",
+      "usage": "derived implementation (rewritten) — 模板库整目录替换 + CISA KEV 公告刷新；主仓独立成情报保鲜层",
+      "attribution": "CallMeGuLab-dsh-purge-safe — Apache License 2.0, Copyright 2026 CallMeGuLab",
+      "note": "2026-12-04 补登记（此前漏登）：吸收上游 bootstrap-runtime.js 的模板下载/替换链，按主仓形态重写为独立保鲜层。四纪律照搬：只动 ownsTemplatesDir=true 的自有库（root/toolkit/nuclei-templates 或配置指向 root 内）；先下到 staging、MIN_TEMPLATES=50 数量对上才整目录换、失败保留旧库；刷新期间 wx 锁 + LOCK_STALE_MS=10*60*1000 租约；KEV/模板任一失败只降级不阻断。下载源 tar.gz 优先 zip 兜底，重定向受限。TTL=TEMPLATE_TTL_HOURS=168（7天，与索引对齐）—— 未用上游默认 72 小时，避免与索引 TTL 打架；可用 REDTEAM_TEMPLATE_REFRESH_HOURS 覆盖。Apache-2.0 允许商用与修改，保留版权与许可声明。",
+      "sha256": "f33672857a24e301bfbd326216d249a2756f40c9ed72b6cf2b548d97c1364cc2"
+    },
+    {
+      "path": "lib/redteam/runtime-bootstrap.js",
+      "source": "F:/Source/Open-Skills/CallMeGuLab-dsh-purge-safe/lib/redteam/bootstrap-runtime.js（主编排 ensureRedteamRuntime / seedKnowledge / refreshToolPaths / collectHomes / background 降级）",
+      "license": "Apache-2.0",
+      "licenseFile": "docs/third-party/CallMeGuLab-LICENSE-Apache-2.0.txt",
+      "usage": "derived implementation (rewritten) — 红队数据目录本机适配编排层；零件复用主仓，不重写下载链/DDL/工具扫描",
+      "attribution": "CallMeGuLab-dsh-purge-safe — Apache License 2.0, Copyright 2026 CallMeGuLab",
+      "note": "2026-12-04 新增编排层，补齐主仓红队能力的最后缺口（状态口径、下载链两张已吸收，铺盘与工具路径此前散落无统一入口）。照搬五纪律：① download:false 默认全程离线（应用清洗路径零联网，只有 options.download===true 才触发刷新）；② 只动 ownsTemplatesDir=true 的自有库；③ wx 锁+10分钟租约复用 intel-refresh.js 的 LOCK_STALE_MS，本层不另造锁；④ 后台失败只进 root/bootstrap.log、不挡应用；⑤ mkdir recursive / DDL IF NOT EXISTS / 配置 tmp+rename 保证幂等。零件全复用主仓：schema.js(HAS_FTS5/KNOWLEDGE_DDL/POC_FTS_DDL/migrateKnowledge)、platform-config.js(load/save/scan/resolve)、template-freshness.js、intel-refresh.js、intel.js。★ 刻意不伪造 templatesRefreshedAt 时间戳——刷新状态权威在 kb 的 intel-freshness 记录，本层只读。接入 dispatchAsync 的 runtimeStatus/runtimeEnsure/bootstrap 三 op 与 index.js apply 的同步铺盘。Apache-2.0 允许商用与修改，保留版权与许可声明。",
+      "sha256": "e01d9c8d14ec467220c1cfee4099a595c20530c3d9c11e9421213612d6cb6bfd"
+    }
+  ]
+}
